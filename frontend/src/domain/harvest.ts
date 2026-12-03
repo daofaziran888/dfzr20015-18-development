@@ -2,6 +2,10 @@ import type { EntryRow } from '@/data/types'
 import { evaluateYield } from '@/services/business-rules'
 import type { HarvestYieldResult } from '@/services/business-rules'
 
+// 收割测产下的「跨小队样方称重文件接收」能力：文件解析、地块核验、接收回执、
+// 样方核认、幂等入账与地块编号更正，详见 ./quadrat-receipt。
+export * from './quadrat-receipt'
+
 export const MODULE = 'harvest'
 export const ENTITY = '测产记录'
 export const NAME = '收割测产'

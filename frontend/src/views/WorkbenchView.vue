@@ -15,6 +15,12 @@
       </div>
     </header>
 
+    <!-- 收割测产：跨小队手机样方称重文件接收 / 回执 / 核认 / 入账 / 编号更正 -->
+    <QuadratReceiptConsole v-if="meta.key === 'harvest'" />
+    <!-- 地块档案：关联并核认样方接收回执，核对当前地块、旧编号与待人工确认来源；
+         同时提供管理员编号更正入口 -->
+    <PlotQuadratLinkPanel v-else-if="meta.key === 'plot'" show-correction />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -103,6 +109,8 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/local-service'
+import PlotQuadratLinkPanel from '@/components/PlotQuadratLinkPanel.vue'
+import QuadratReceiptConsole from '@/components/QuadratReceiptConsole.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
